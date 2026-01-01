@@ -1,0 +1,9 @@
+fastapi==0.95.2
+uvicorn[standard]==0.22.0
+SQLAlchemy==1.4.52
+# psycopg2-binary is removed for local Windows dev to avoid requiring PostgreSQL build tools
+# If you use PostgreSQL, install psycopg2-binary separately on a machine with pg_config available
+python-jose==3.3.0
+passlib[bcrypt]==1.7.4
+python-dotenv==1.0.0
+pydantic==1.10.7

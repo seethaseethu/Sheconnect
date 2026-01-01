@@ -1,0 +1,31 @@
+name: Cypress E2E Tests
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+
+jobs:
+  cypress:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+      - name: Install dependencies
+        run: |
+          cd webapp
+          npm ci
+      - name: Start backend (dev)
+        run: |
+          cd backend
+          python -m venv .ghvenv
+          . .ghvenv/bin/activate
+          pip install -r requirements.txt
+          uvicorn app.main:app --host 0.0.0.0 --port 8000 &
+      - name: Run cypress tests
+        run: |
+          cd webapp
+          npx cypress run --env API_URL=http://127.0.0.1:8000,APP_URL=http://localhost:3000

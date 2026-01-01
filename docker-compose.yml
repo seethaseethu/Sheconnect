@@ -1,0 +1,30 @@
+version: '3.8'
+services:
+  db:
+    image: postgres:15
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: sheconnect
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://postgres:password@db:5432/sheconnect
+      JWT_SECRET: change-this-secret
+    ports:
+      - "8000:8000"
+
+  frontend:
+    build: ./webapp
+    ports:
+      - "5000:80"
+
+volumes:
+  db-data:

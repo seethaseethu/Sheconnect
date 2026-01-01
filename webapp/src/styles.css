@@ -1,0 +1,15 @@
+:root{
+  --bg:#f8f6fb;
+  --card:#ffffff;
+  --accent:#bfa5d8; /* lavender */
+  --muted:#666;
+}
+body{font-family:Inter,system-ui,Arial,Helvetica,sans-serif;background:var(--bg);margin:0}
+.topbar{background:linear-gradient(90deg,var(--accent),#f7e6f0);padding:12px 20px}
+.topbar a{color:#333;text-decoration:none;font-weight:600}
+.app-root{min-height:100vh}
+.container{padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.card{background:var(--card);padding:14px;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,0.06)}
+input{display:block;width:100%;padding:10px;margin:8px 0;border-radius:8px;border:1px solid #eee}
+button{background:var(--accent);color:#333;padding:10px 14px;border-radius:8px;border:none}
